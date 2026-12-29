@@ -1587,7 +1587,7 @@
             <span>FT-IFS10T (10kW)</span>
             <span style="font-size:10.5px; color:var(--brand-dark); font-weight:700;">IP65</span>
           </div>
-          <div class="fixed-model-sub">W515×D215.5×H798 mm｜內置箱底端子深度 19cm</div>
+          <div class="fixed-model-sub">W515×D215.5×H798 mm｜箱底19cm · 逆變器端預留 +30cm</div>
           <div class="qty-row">
             <div class="qty-info">數量：<span id="lblInvQty">1</span> 台 (<strong id="lblTotalKw">10.0</strong> kW)</div>
             <div class="stepper-btns">
@@ -1604,7 +1604,7 @@
             <span>FT飛碟 FT-ESS-B05 電池</span>
             <span style="font-size:10.5px; color:var(--slate-500);">51.2V</span>
           </div>
-          <div class="fixed-model-sub">W628.1(本體600)×D215×H445 mm｜底座 130mm</div>
+          <div class="fixed-model-sub">W628.1(本體600)×H445 mm｜電池端預留 +20cm (上下堆疊除外)</div>
           <div class="qty-row">
             <div class="qty-info">數量：<span id="lblBatQty">4</span> 顆 (<strong id="lblTotalKwh">20.0</strong> kWh)</div>
             <div class="stepper-btns">
@@ -1824,29 +1824,35 @@
       </div>
     </div>
 
-    <!-- Clean Wire Color Legend -->
+    <!-- Clean Wire & Hardware Legend -->
     <div class="legend-bar">
       <div class="legend-items">
-        <span class="legend-dot" style="color:#EA580C;"><i class="swatch-line" style="background:#EA580C;"></i>DC+ 正極動力線</span>
-        <span class="legend-dot" style="color:#1E293B;"><i class="swatch-line" style="background:#1E293B;"></i>DC− 負極動力線</span>
-        <span class="legend-dot" style="color:#7C3AED;"><i class="swatch-line" style="background:#7C3AED;"></i>閉環回程動力線</span>
-        <span class="legend-dot" id="legendBusbarChip" style="display:none; color:#92400E; font-weight:700;"><i class="swatch-line" style="background:#B45309; height:6px; border-radius:2px;"></i>DC 匯流排箱 (+/− 動態孔位)</span>
-        <span class="legend-dot" style="color:#0E8371;"><i class="swatch-dash" style="border-top-color:#0E8371;"></i>主機通訊 ➔ ID1 [INV_RS485]</span>
-        <span class="legend-dot" style="color:#0284C7;"><i class="swatch-dash"></i>電池串聯 [RS485-2上 ➔ RS485-1下]</span>
+        <span class="legend-dot" style="color:#EA580C;"><i class="swatch-line" style="background:#EA580C;"></i>DC+ 正極動力</span>
+        <span class="legend-dot" style="color:#1E293B;"><i class="swatch-line" style="background:#1E293B;"></i>DC− 負極動力</span>
+        <span class="legend-dot" style="color:#7C3AED;"><i class="swatch-line" style="background:#7C3AED;"></i>閉環回程</span>
+        <span class="legend-dot" id="legendBusbarChip" style="display:none; color:#92400E; font-weight:700;"><i class="swatch-line" style="background:#B45309; height:6px; border-radius:2px;"></i>DC 匯流排箱</span>
+        <span class="legend-dot" style="color:#0E8371;"><i class="swatch-dash" style="border-top-color:#0E8371;"></i>主機 ➔ INV_RS485</span>
+        <span class="legend-dot" style="color:#0284C7;"><i class="swatch-dash"></i>串聯 RS485-2➔1</span>
+        <span class="legend-dot" id="legendSidePlateChip" style="color:#334155; font-weight:700;">
+          <i style="display:inline-block; width:9px; height:12px; border-radius:2px; background:#CBD5E1; border:1.4px solid #334155; box-sizing:border-box;"></i>
+          <span id="legendSidePlateText">側固定片</span>
+        </span>
       </div>
     </div>
 
     <!-- Requirement 6: Cleanly Separated Power (P) vs. Communication (C) Callout Board -->
     <div class="split-callout-board">
       <div class="callout-column">
-        <div class="callout-col-header" style="color:#C2410C;">
-          <span>⚡ 動力線編號對照 (P 系列 · DC+ / DC− 閉環)</span>
+        <div class="callout-col-header" style="color:#C2410C; justify-content:space-between;">
+          <span>⚡ 動力線編號對照 (P 系列)</span>
+          <span style="font-size:10px; font-weight:700; color:#9A3412; background:#FFEDD5; padding:1px 6px; border-radius:4px;">逆變器+30cm · 電池+20cm · 差&lt;10cm升階</span>
         </div>
         <div class="callout-chip-list" id="powerCalloutList"></div>
       </div>
       <div class="callout-column">
-        <div class="callout-col-header" style="color:#0369A1;">
-          <span>📡 通訊線編號對照 (C 系列 · INV_RS485 &amp; RS485 串聯)</span>
+        <div class="callout-col-header" style="color:#0369A1; justify-content:space-between;">
+          <span>📡 通訊線編號對照 (C 系列)</span>
+          <span style="font-size:10px; font-weight:700; color:#075985; background:#E0F2FE; padding:1px 6px; border-radius:4px;">逆變器+30cm · 電池+20cm (堆疊除外)</span>
         </div>
         <div class="callout-chip-list" id="commCalloutList"></div>
       </div>
@@ -2001,7 +2007,7 @@
           <div class="metric-card">
             <div class="m-title">設備實際間距 (主機↔電池 / 電池塔間)</div>
             <div class="m-val" id="cardSpacingVal">--</div>
-            <div class="m-sub" id="cardSpacingSub">可由畫布上方「📏 間距標示」切換顯示</div>
+            <div class="m-sub" id="cardSpacingSub">可由畫布上方「間距標示」切換顯示</div>
           </div>
           <div class="metric-card">
             <div class="m-title">動力線閉環與 RS485 串聯架構</div>
@@ -2178,6 +2184,19 @@
    *    - Requirement 2 & 3: Complete 9-terminal side panel classification on FT-ESS-B05
    * ========================================================================= */
   var INV_TERMINAL_DEPTH_MM = 190; // 內置固定參數：電池端子至逆變器箱體邊緣深度 19 cm (不可修改)
+  var END_SLACK_INVERTER_MM = 300; // 統一預留規則：儲能逆變器端 +30 cm (300 mm)
+  var END_SLACK_BATTERY_MM  = 200; // 統一預留規則：儲能電池端 +20 cm (200 mm，上下堆疊電池除外)
+
+  // Unified Endpoint Allowance Calculator:
+  //   - Inverter end = +300 mm (+30 cm)
+  //   - Battery end  = +200 mm (+20 cm)
+  //   - Vertically stacked same-tower battery jumpers = 0 mm (excluded)
+  function calcUnifiedEndpointSlackMm(endAType, endBType, isStackedJump) {
+    if (isStackedJump) return 0;
+    var sA = (endAType === 'inverter') ? END_SLACK_INVERTER_MM : ((endAType === 'battery') ? END_SLACK_BATTERY_MM : 0);
+    var sB = (endBType === 'inverter') ? END_SLACK_INVERTER_MM : ((endBType === 'battery') ? END_SLACK_BATTERY_MM : 0);
+    return sA + sB;
+  }
 
   var INVERTER_SPEC = {
     code: 'FT-IFS10T',
@@ -2262,13 +2281,48 @@
     }
   ];
 
+  var POWER_CABLE_MIN_MARGIN_MM = 100; // 動力線需求長度與庫存級距差距 < 10 cm (100 mm) 時，自動往上一級距選用
+
+  function roundCmMm(mm) {
+    return Math.round(mm / 10) * 10;
+  }
+
   function selectCrossCableTier(reqMm) {
     for (var i = 0; i < CROSS_CABLE_CATALOG.length; i++) {
       if (reqMm <= CROSS_CABLE_CATALOG[i].maxMm) {
-        return { tier: CROSS_CABLE_CATALOG[i], overMax: false };
+        return { tier: CROSS_CABLE_CATALOG[i], tierIdx: i, overMax: false, steppedUp: false, steppedFromLenStr: '' };
       }
     }
-    return { tier: CROSS_CABLE_CATALOG[CROSS_CABLE_CATALOG.length - 1], overMax: true };
+    return { tier: CROSS_CABLE_CATALOG[CROSS_CABLE_CATALOG.length - 1], tierIdx: CROSS_CABLE_CATALOG.length, overMax: true, steppedUp: false, steppedFromLenStr: '' };
+  }
+
+  // Power Cable Tier Selector with < 10 cm Safety Margin Step-Up Rule:
+  //   - e.g., reqPwrMm = 2760 (2.76m) vs 2.8M (2800mm) -> gap = 4cm (< 10cm) -> steps up to 3.8M (YTB0002-3)!
+  function selectPowerCableTier(reqPwrMm) {
+    var steppedFrom = null;
+    for (var i = 0; i < CROSS_CABLE_CATALOG.length; i++) {
+      var cat = CROSS_CABLE_CATALOG[i];
+      if (reqPwrMm <= cat.maxMm) {
+        if ((cat.maxMm - reqPwrMm) < POWER_CABLE_MIN_MARGIN_MM) {
+          steppedFrom = cat; // gap < 10 cm -> step up to next tier!
+          continue;
+        }
+        return {
+          tier: cat,
+          tierIdx: i,
+          overMax: false,
+          steppedUp: !!steppedFrom,
+          steppedFromLenStr: steppedFrom ? steppedFrom.lenStr : ''
+        };
+      }
+    }
+    return {
+      tier: CROSS_CABLE_CATALOG[CROSS_CABLE_CATALOG.length - 1],
+      tierIdx: CROSS_CABLE_CATALOG.length,
+      overMax: true,
+      steppedUp: !!steppedFrom,
+      steppedFromLenStr: steppedFrom ? steppedFrom.lenStr : ''
+    };
   }
 
   // Dynamic DC Busbar Box (匯流排箱) generator when nInv > 1:
@@ -2969,7 +3023,9 @@
 
       var dxBms = Math.abs(bmsGland.x - invRs485Target.x);
       var dyBms = Math.abs(bmsGland.y - invRs485Target.y);
-      var bmsPathMm = Math.round(Math.sqrt(dxBms * dxBms + dyBms * dyBms) + (useBusbar ? 280 : 220));
+      var rawBmsMm = roundCmMm(Math.sqrt(dxBms * dxBms + dyBms * dyBms) + (useBusbar ? 170 : 110));
+      var c1SlackMm = calcUnifiedEndpointSlackMm('inverter', 'battery', false); // 逆變器端30cm + 電池端20cm = 50cm
+      var bmsPathMm = rawBmsMm + c1SlackMm;
 
       invCommLink = {
         code: 'C' + (cIdx++),
@@ -2977,6 +3033,8 @@
         fromGland: bmsGland,
         toPort: invRs485Target,
         targetTowerId: bat1.towerId,
+        rawPathMm: rawBmsMm,
+        slackMm: c1SlackMm,
         pathMm: bmsPathMm,
         maxAllowedMm: 2000,
         overLimit: (bmsPathMm > 2000),
@@ -3171,8 +3229,9 @@
 
         var dxBI = Math.abs(invPlusGland.x - busPlusPt.x);
         var dyBI = Math.abs(invPlusGland.y - (state.busbarBox.bottomMm + bbSpec.heightMm));
-        var extBranchMm = Math.round(dxBI + dyBI + 120);
-        var totalBranchMm = extBranchMm + termDepthMm; // +19cm inverter terminal depth!
+        var extBranchMm = roundCmMm(dxBI + dyBI + 110);
+        var brSlackMm = calcUnifiedEndpointSlackMm('busbar', 'inverter', false); // 逆變器端 +30cm
+        var totalBranchMm = extBranchMm + bbSpec.internalLeadMm + termDepthMm + brSlackMm;
 
         busbarInvLinks.push({
           code: 'P' + (pIdx++),
@@ -3185,6 +3244,8 @@
           invPlusGland: invPlusGland,
           invMinusGland: invMinusGland,
           extPathMm: extBranchMm,
+          internalMm: bbSpec.internalLeadMm + termDepthMm,
+          slackMm: brSlackMm,
           pathMm: totalBranchMm
         });
       });
@@ -3196,8 +3257,9 @@
         var sBusMinus = { x: sHole.minusX, y: minusBarY };
         var dxSB = Math.abs(sBusPlus.x - startZoneChoice.plus.x);
         var dySB = Math.abs(state.busbarBox.bottomMm - startZoneChoice.plus.y);
-        var sExtMm = Math.round(Math.sqrt(dxSB * dxSB + dySB * dySB) + 115);
-        var sTotalMm = sExtMm + bbSpec.internalLeadMm;
+        var sExtMm = roundCmMm(Math.sqrt(dxSB * dxSB + dySB * dySB) + 115);
+        var sSlackMm = calcUnifiedEndpointSlackMm('busbar', 'battery', false); // 電池端 +20cm
+        var sTotalMm = sExtMm + bbSpec.internalLeadMm + sSlackMm;
         var sCode = 'P' + (pIdx++);
         usedPowerZones[startBat.uid][startZoneChoice.zoneKey + 'Tag'] = sCode + ' 啟程';
 
@@ -3220,6 +3282,7 @@
           portConflict: false,
           extPathMm: sExtMm,
           internalMm: bbSpec.internalLeadMm,
+          slackMm: sSlackMm,
           pathMm: sTotalMm,
           maxAllowedMm: 1000,
           overLimit: (sTotalMm > 1000)
@@ -3247,8 +3310,9 @@
         var rmMinus = rmUseUp ? rmTerms.upperMinus : rmTerms.lowerMinus;
         var dxRB = Math.abs(rBusPlus.x - rmPlus.x);
         var dyRB = Math.abs(state.busbarBox.bottomMm - rmPlus.y);
-        var rmExtMm = Math.round(Math.sqrt(dxRB * dxRB + dyRB * dyRB) + 120);
-        var rmTotalMm = rmExtMm + bbSpec.internalLeadMm;
+        var rmExtMm = roundCmMm(Math.sqrt(dxRB * dxRB + dyRB * dyRB) + 120);
+        var rmSlackMm = calcUnifiedEndpointSlackMm('battery', 'busbar', false); // 電池端 +20cm
+        var rmTotalMm = rmExtMm + bbSpec.internalLeadMm + rmSlackMm;
 
         reservedReturn = {
           code: '',
@@ -3268,6 +3332,7 @@
           zoneName: rmUseUp ? '上方 P+/P−' : '下方 P+/P−',
           extPathMm: rmExtMm,
           internalMm: bbSpec.internalLeadMm,
+          slackMm: rmSlackMm,
           pathMm: rmTotalMm,
           maxAllowedMm: 1000,
           overLimit: (rmTotalMm > 1000)
@@ -3333,8 +3398,9 @@
 
         var dxP = Math.abs(fwdPlusGland.x - chosenPlus.x);
         var dyP = Math.abs(fwdPlusGland.y - chosenPlus.y);
-        var extPathMm = Math.round(Math.sqrt(dxP * dxP + dyP * dyP) + 110);
-        var totalPathMm = extPathMm + termDepthMm;
+        var extPathMm = roundCmMm(Math.sqrt(dxP * dxP + dyP * dyP) + 110);
+        var fwdSlackMm = calcUnifiedEndpointSlackMm('inverter', 'battery', false); // 逆變器端30cm + 電池端20cm = 50cm
+        var totalPathMm = extPathMm + termDepthMm + fwdSlackMm;
 
         invPowerLinks.push({
           code: pCode,
@@ -3354,6 +3420,7 @@
           portConflict: portConflict,
           extPathMm: extPathMm,
           internalMm: termDepthMm,
+          slackMm: fwdSlackMm,
           pathMm: totalPathMm,
           maxAllowedMm: 1000,
           overLimit: (totalPathMm > 1000)
@@ -3418,8 +3485,9 @@
 
           var dxR = Math.abs(retPlusGland.x - rPlus.x);
           var dyR = Math.abs(retPlusGland.y - rPlus.y);
-          var rExtMm = Math.round(Math.sqrt(dxR * dxR + dyR * dyR) + 115);
-          var rTotalMm = rExtMm + termDepthMm;
+          var rExtMm = roundCmMm(Math.sqrt(dxR * dxR + dyR * dyR) + 115);
+          var retSlackMm = calcUnifiedEndpointSlackMm('battery', 'inverter', false); // 電池端20cm + 逆變器端30cm = 50cm
+          var rTotalMm = rExtMm + termDepthMm + retSlackMm;
 
           reservedReturn = {
             code: '',
@@ -3438,6 +3506,7 @@
             zoneName: rZoneName,
             extPathMm: rExtMm,
             internalMm: termDepthMm,
+            slackMm: retSlackMm,
             pathMm: rTotalMm,
             maxAllowedMm: 1000,
             overLimit: (rTotalMm > 1000)
@@ -3510,8 +3579,10 @@
         usedPowerZones[pwrDst.uid][pwrDst.zone] = true;
         usedPowerZones[pwrDst.uid][pwrDst.zone + 'Tag'] = '跨塔並聯線';
 
-        var pwrDistMm = Math.round(Math.abs(pwrSrc.plus.x - pwrDst.plus.x) + Math.abs(pwrSrc.plus.y - pwrDst.plus.y) + 110);
-        var initPwrTier = selectCrossCableTier(pwrDistMm);
+        var rawPwrDistMm = roundCmMm(Math.abs(pwrSrc.plus.x - pwrDst.plus.x) + Math.abs(pwrSrc.plus.y - pwrDst.plus.y) + 110);
+        var crossPwrSlackMm = calcUnifiedEndpointSlackMm('battery', 'battery', false); // 兩端電池端各 +20cm = +40cm
+        var pwrDistMm = rawPwrDistMm + crossPwrSlackMm;
+        var initPwrTier = selectPowerCableTier(pwrDistMm);
         crossCableCount += 1;
 
         batPowerLinks.push({
@@ -3529,9 +3600,13 @@
           pPlusTo: pwrDst.plus,
           pMinusFrom: pwrSrc.minus,
           pMinusTo: pwrDst.minus,
+          rawPathMm: rawPwrDistMm,
+          slackMm: crossPwrSlackMm,
           pathMm: pwrDistMm,
           erpPartNo: initPwrTier.tier.partNo,
           erpLenStr: initPwrTier.tier.lenStr,
+          steppedUp: initPwrTier.steppedUp,
+          steppedFromLenStr: initPwrTier.steppedFromLenStr,
           maxAllowedMm: initPwrTier.tier.maxMm,
           overLimit: initPwrTier.overMax,
           isErp: true
@@ -3549,9 +3624,12 @@
 
       var commFrom = termA.upper485_2;
       var commTo = termB.lower485_1;
-      var isNaturalUpStack = (bA.towerId === bB.towerId) && (bB.tier === bA.tier + 1);
+      var isSameVerticalStack = (bA.towerId === bB.towerId); // 上下堆疊電池除外 (預留 0 cm)
+      var isNaturalUpStack = isSameVerticalStack && (bB.tier === bA.tier + 1);
       var dxC = Math.abs(commFrom.x - commTo.x), dyC = Math.abs(commFrom.y - commTo.y);
-      var commDistMm = isNaturalUpStack ? 170 : Math.round(Math.sqrt(dxC * dxC + dyC * dyC) + 230);
+      var rawCommMm = isNaturalUpStack ? 170 : roundCmMm(Math.sqrt(dxC * dxC + dyC * dyC) + 110);
+      var commSlackMm = calcUnifiedEndpointSlackMm('battery', 'battery', isSameVerticalStack); // 跨塔兩端電池各 +20cm = +40cm
+      var commDistMm = rawCommMm + commSlackMm;
       var initCommTier = isNaturalUpStack ? null : selectCrossCableTier(commDistMm);
       var limitMm = isNaturalUpStack ? 190 : initCommTier.tier.maxMm;
       if (!isNaturalUpStack) extraCommCrossCount += 1;
@@ -3563,9 +3641,11 @@
         fromTowerId: bA.towerId,
         toTowerId: bB.towerId,
         sameTowerUp: isNaturalUpStack,
-        sameTowerReverse: (bA.towerId === bB.towerId) && (bB.tier < bA.tier),
+        sameTowerReverse: isSameVerticalStack && (bB.tier < bA.tier),
         commFrom: commFrom,
         commTo: commTo,
+        rawPathMm: rawCommMm,
+        slackMm: commSlackMm,
         pathMm: commDistMm,
         erpPartNo: initCommTier ? initCommTier.tier.partNo : '',
         erpLenStr: initCommTier ? initCommTier.tier.lenStr : '0.19M',
@@ -3629,14 +3709,21 @@
     });
 
     pairedCrossKits.forEach(function(kit) {
-      var reqMm = Math.max(kit.pwr ? kit.pwr.pathMm : 0, kit.comm ? kit.comm.pathMm : 0);
-      var chosen = selectCrossCableTier(reqMm);
+      var pwrSel  = kit.pwr  ? selectPowerCableTier(kit.pwr.pathMm)  : null;
+      var commSel = kit.comm ? selectCrossCableTier(kit.comm.pathMm) : null;
+      var chosen = pwrSel;
+      if (!chosen || (commSel && commSel.tierIdx > chosen.tierIdx)) {
+        chosen = commSel;
+      }
       var cat = chosen.tier;
+      var pwrSteppedThisKit = !!(pwrSel && pwrSel.steppedUp && (!commSel || pwrSel.tierIdx >= commSel.tierIdx));
       if (kit.pwr) {
         kit.pwr.erpPartNo = cat.partNo;
         kit.pwr.erpLenStr = cat.lenStr;
         kit.pwr.maxAllowedMm = cat.maxMm;
-        kit.pwr.overLimit = (kit.pwr.pathMm > 3800);
+        kit.pwr.steppedUp = !!(pwrSel && pwrSel.steppedUp);
+        kit.pwr.steppedFromLenStr = (pwrSel && pwrSel.steppedUp) ? pwrSel.steppedFromLenStr : '';
+        kit.pwr.overLimit = !!(pwrSel && pwrSel.overMax);
       }
       if (kit.comm) {
         kit.comm.erpPartNo = cat.partNo;
@@ -3647,7 +3734,10 @@
       var bucket = crossTierBuckets[cat.partNo];
       bucket.qty += 1;
       var parts = [];
-      if (kit.pwr) parts.push(kit.pwr.code + ' 動力 ' + (kit.pwr.pathMm / 1000).toFixed(2) + 'm');
+      if (kit.pwr) {
+        var pStepNote = pwrSteppedThisKit ? ('[距' + pwrSel.steppedFromLenStr + '<10cm升階]') : '';
+        parts.push(kit.pwr.code + ' 動力 ' + (kit.pwr.pathMm / 1000).toFixed(2) + 'm' + pStepNote);
+      }
       if (kit.comm) parts.push(kit.comm.code + ' 通訊 ' + (kit.comm.pathMm / 1000).toFixed(2) + 'm');
       bucket.spanDescs.push('[' + parts.join(' + ') + ']');
     });
@@ -3673,12 +3763,12 @@
       });
 
       if (busbarInvLinks.length > 0) {
-        var maxBranchM = Math.max.apply(null, busbarInvLinks.map(function(bl) { return bl.pathMm / 1000; }));
-        var recBranchLen = (Math.max(1.0, Math.ceil(maxBranchM * 2) / 2)).toFixed(1) + 'M';
+        var maxBranchMm = Math.max.apply(null, busbarInvLinks.map(function(bl) { return bl.pathMm; }));
+        var recBranchLen = (Math.max(1.0, Math.ceil((maxBranchMm + POWER_CABLE_MIN_MARGIN_MM) / 500) * 0.5)).toFixed(1) + 'M';
         erpItems.push({
           partNo: '匯流排➔逆變器動力線 (' + recBranchLen + ')',
           name: 'DC 匯流排箱至 FT-IFS10T 正負極動力分接線組 (雙端 M8 端子)',
-          spec: '建議長度 ≥ ' + recBranchLen + ' (已含逆變器箱底端子深度 19cm)｜4AWG/25mm² 紅黑正負極 ×2',
+          spec: '建議長度 ≥ ' + recBranchLen + ' (已含箱底深度19cm＋預留30cm)｜4AWG/25mm² 紅黑正負極 ×2',
           qty: busbarInvLinks.length,
           unit: '組',
           reason: busbarInvLinks.map(function(bl) { return bl.code + '(➔INV-' + bl.invIndex + ') ' + (bl.pathMm / 1000).toFixed(2) + 'm'; }).join('、')
@@ -3719,31 +3809,41 @@
     function classifyInvOrReturnLeg(legObj, legLabel) {
       var reqMm = legObj.pathMm;
       var reqMStr = (reqMm / 1000).toFixed(2);
-      if (reqMm <= 1000 && std1mUsedCount < nBat) {
+      // Stock 1M (1000mm) power cable also enforces >= 10 cm (100mm) margin: reqMm <= 900mm (0.90m)!
+      if ((1000 - reqMm) >= POWER_CABLE_MIN_MARGIN_MM && std1mUsedCount < nBat) {
         std1mUsedCount += 1;
         legObj.usesYtb = false;
         legObj.erpPartNo = '';
         legObj.erpLenStr = '1M';
+        legObj.steppedUp = false;
+        legObj.steppedFromLenStr = '';
         legObj.overStandard1m = false;
         legObj.overLimit = false;
       } else {
-        var sel = selectCrossCableTier(reqMm);
-        legObj.overStandard1m = (reqMm > 1000);
+        var steppedFrom1M = (reqMm <= 1000 && (1000 - reqMm) < POWER_CABLE_MIN_MARGIN_MM);
+        var sel = selectPowerCableTier(reqMm);
+        var isStepped = sel.steppedUp || steppedFrom1M;
+        var fromLen = sel.steppedUp ? sel.steppedFromLenStr : (steppedFrom1M ? '1M' : '');
+        legObj.steppedUp = isStepped;
+        legObj.steppedFromLenStr = fromLen;
+        legObj.overStandard1m = (reqMm > 1000) || steppedFrom1M;
         if (!sel.overMax) {
           legObj.usesYtb = true;
           legObj.erpPartNo = sel.tier.partNo;
           legObj.erpLenStr = sel.tier.lenStr;
           legObj.maxAllowedMm = sel.tier.maxMm;
-          legObj.overLimit = false; // Validly covered by YTB0002-1/2/3!
+          legObj.overLimit = false; // Validly covered by YTB0002-1/2/3 with >=10cm margin!
           var ibk = invLoopTierBuckets[sel.tier.partNo];
           ibk.qty += 1;
-          ibk.legDescs.push(legLabel + ' (' + reqMStr + 'm)');
+          var stepSuffix = isStepped ? ('，距' + fromLen + '<10cm升階') : '';
+          ibk.legDescs.push(legLabel + ' (' + reqMStr + 'm' + stepSuffix + ')');
         } else {
           legObj.usesYtb = false;
           legObj.erpPartNo = '';
           legObj.erpLenStr = '>3.8M';
-          legObj.overLimit = true; // Exceeds longest YTB0002-3 (3.8M)!
-          over38mLegs.push({ label: legLabel, reqM: reqMStr });
+          legObj.overLimit = true; // > 3.70m (within <10cm of 3.8M or >3.8M)
+          var overNote = sel.steppedUp ? (reqMStr + 'm，距3.8M<10cm升階') : (reqMStr + 'm');
+          over38mLegs.push({ label: legLabel, reqM: reqMStr, reqMm: reqMm, note: overNote });
         }
       }
     }
@@ -3779,16 +3879,16 @@
     });
 
     if (over38mLegs.length > 0) {
-      var maxOverM = Math.max.apply(null, over38mLegs.map(function(o) { return parseFloat(o.reqM); }));
-      var recCustomLen = (Math.ceil(maxOverM * 2) / 2).toFixed(1) + 'M';
+      var maxOverMm = Math.max.apply(null, over38mLegs.map(function(o) { return o.reqMm || Math.round(parseFloat(o.reqM) * 1000); }));
+      var recCustomLen = (Math.ceil((maxOverMm + POWER_CABLE_MIN_MARGIN_MM) / 500) * 0.5).toFixed(1) + 'M';
       erpItems.push({
         partNo: '客製加長動力線 (≥' + recCustomLen + ')',
         usageRole: 'custom_over38',
-        name: '超長距離客製儲能動力線組 (> 3.8M YTB0002-3 上限)',
-        spec: '建議長度 ≥ ' + recCustomLen + '｜4AWG 25mm² 正負極動力線 ×2 (一端電池接頭、一端 M10 端子)',
+        name: '超長距離客製儲能動力線組 (超出 3.8M 安全裕度上限)',
+        spec: '建議長度 ≥ ' + recCustomLen + ' (保留 ≥10cm 裕度)｜4AWG 25mm² 正負極動力線 ×2 (一端電池接頭、一端 M10 端子)',
         qty: over38mLegs.length,
         unit: '組',
-        reason: over38mLegs.map(function(o) { return o.label + ' 需 ' + o.reqM + 'm (>3.80m)'; }).join('；'),
+        reason: over38mLegs.map(function(o) { return o.label + ' 需 ' + (o.note || (o.reqM + 'm')); }).join('；'),
         crimpNotice: ''
       });
     }
@@ -3805,12 +3905,13 @@
       includedQty: nBat + ' 組',
       usedQty: shortJumperCount + ' 組'
     });
-    var floorTowersCount = towers.filter(function(t) { return !t.wallHung; }).length;
+    var floorTowersCount = towers.filter(function(t) { return !t.wallHung && t.units.length > 0; }).length;
+    var sidePlatesCount = floorTowersCount + shortJumperCount;
     stdItems.push({
-      name: '落地底座 + 壁掛背板 + 左側固定片',
-      note: '每箱附底座×1、背板×1、掛牆架×2、側固定片×1',
+      name: '落地底座 + 壁掛背板 + 側固定片',
+      note: '每箱附底座×1、背板×1、掛牆架×2、側固定片×1 (鎖於左側接縫)',
       includedQty: '各 ' + nBat + ' 組',
-      usedQty: '底座 ' + floorTowersCount + ' / 固定片 ' + (floorTowersCount + shortJumperCount)
+      usedQty: '底座 ' + floorTowersCount + ' / 側固定片 ' + sidePlatesCount
     });
 
     if (nInv >= 2) {
@@ -3872,42 +3973,54 @@
       }
     });
 
+    // Consolidate YTB0002-1/2/3 forward & return notices into ONE clean, concise banner to keep right panel uncluttered!
+    var ytbLoopSummaries = [];
     invPowerLinks.forEach(function(lk) {
       if (lk.portConflict) {
         alerts.push({ level: 'warn', text: lk.code + ' 指定連接之 ID ' + lk.pwrBatSeq + ' 為三層塔中層，上下端子已被佔用，建議改選塔頂或塔底電池。' });
       }
-      var dNote = lk.fromBusbar ? '含匯流排箱內裕度' : ('外 ' + (lk.extPathMm / 1000).toFixed(2) + 'm + 箱內 19cm');
       if (lk.usesYtb) {
-        alerts.push({ level: 'warn', text: lk.code + ' ' + (lk.fromBusbar ? '啟程動力線' : '去程動力線') + '需 ' + (lk.pathMm / 1000).toFixed(2) + 'm (' + dNote + ' > 標配1M)，已選配 ' + lk.erpPartNo + ' (' + lk.erpLenStr + ')，需將一端接頭剪除，重新壓接M10端子。' });
+        var stpF = lk.steppedUp ? ('[距' + lk.steppedFromLenStr + '<10cm升階]') : '';
+        ytbLoopSummaries.push(lk.code + (lk.fromBusbar ? '啟程 ' : '去程 ') + (lk.pathMm / 1000).toFixed(2) + 'm ➔ ' + lk.erpPartNo + '(' + lk.erpLenStr + ')' + stpF);
       } else if (lk.overLimit) {
-        alerts.push({ level: 'err', text: lk.code + ' ' + (lk.fromBusbar ? '啟程動力線' : '去程動力線') + '需 ' + (lk.pathMm / 1000).toFixed(2) + 'm > 最長選配 YTB0002-3 (3.80m) 上限！' });
+        var ovF = lk.steppedUp ? '（距 3.8M < 10cm 需往上一級距）' : '（超出 YTB0002-3 3.8M 上限）';
+        alerts.push({ level: 'err', text: lk.code + ' ' + (lk.fromBusbar ? '啟程動力線' : '去程動力線') + '需 ' + (lk.pathMm / 1000).toFixed(2) + 'm' + ovF + '，請改用客製加長線或調整位置！' });
       }
     });
 
     if (loopReturnLink) {
-      var rNote = loopReturnLink.toBusbar ? '含匯流排箱內裕度' : ('外 ' + (loopReturnLink.extPathMm / 1000).toFixed(2) + 'm + 箱內 19cm');
       if (loopReturnLink.usesYtb) {
-        alerts.push({ level: 'warn', text: loopReturnLink.code + ' 閉環回程線需 ' + (loopReturnLink.pathMm / 1000).toFixed(2) + 'm (' + rNote + ' > 標配1M)，已選配 ' + loopReturnLink.erpPartNo + ' (' + loopReturnLink.erpLenStr + ')，需將一端接頭剪除，重新壓接M10端子。' });
+        var stpR = loopReturnLink.steppedUp ? ('[距' + loopReturnLink.steppedFromLenStr + '<10cm升階]') : '';
+        ytbLoopSummaries.push(loopReturnLink.code + '回程 ' + (loopReturnLink.pathMm / 1000).toFixed(2) + 'm ➔ ' + loopReturnLink.erpPartNo + '(' + loopReturnLink.erpLenStr + ')' + stpR);
       } else if (loopReturnLink.overLimit) {
-        alerts.push({ level: 'err', text: loopReturnLink.code + ' 閉環回程線需 ' + (loopReturnLink.pathMm / 1000).toFixed(2) + 'm > 最長選配 YTB0002-3 (3.80m) 上限！' });
+        var ovR = loopReturnLink.steppedUp ? '（距 3.8M < 10cm 需往上一級距）' : '（超出 YTB0002-3 3.8M 上限）';
+        alerts.push({ level: 'err', text: loopReturnLink.code + ' 閉環回程線需 ' + (loopReturnLink.pathMm / 1000).toFixed(2) + 'm' + ovR + '，請改用客製加長線或調整位置！' });
       }
     }
 
+    if (ytbLoopSummaries.length > 0) {
+      var loopSlackDesc = useBusbar ? '含匯流排8cm＋電池端20cm' : '含箱底19cm＋預留50cm';
+      alerts.push({
+        level: 'warn',
+        text: '去／回程動力線（' + ytbLoopSummaries.join('、') + '；' + loopSlackDesc + '）已選配 ERP 線組，施工需將一端接頭剪除，重新壓接 M10 端子。'
+      });
+    }
+
     if (invCommLink && invCommLink.overLimit) {
-      alerts.push({ level: 'warn', text: 'C1 主機對 ID1 INV_RS485 通訊線距離達 ' + (invCommLink.pathMm / 1000).toFixed(2) + 'm (> 2.0m)，請準備加長型 RJ45 通訊線。' });
+      alerts.push({ level: 'warn', text: 'C1 主機對 ID1 INV_RS485 通訊線需 ' + (invCommLink.pathMm / 1000).toFixed(2) + 'm (含預留50cm > 2.0m)，請準備加長型 RJ45 通訊線。' });
     }
 
     batPowerLinks.forEach(function(plk) {
-      if (plk.overLimit) alerts.push({ level: 'err', text: plk.code + ' 跨塔動力線達 ' + (plk.pathMm / 1000).toFixed(2) + 'm > 最長選配 YTB0002-3 (3.80m) 上限，請縮小電池塔間距！' });
+      if (plk.overLimit) alerts.push({ level: 'err', text: plk.code + ' 跨塔動力線需 ' + (plk.pathMm / 1000).toFixed(2) + 'm' + (plk.steppedUp ? ' (距 3.8M < 10cm)' : ' (> 3.80m)') + ' 超出 YTB0002-3 安全級距，請縮小塔距！' });
     });
     batCommLinks.forEach(function(clk) {
-      if (clk.overLimit) alerts.push({ level: 'err', text: clk.code + ' 跨塔 RS485 通訊線達 ' + (clk.pathMm / 1000).toFixed(2) + 'm > 最長選配 YTB0002-3 (3.80m) 上限，請縮小電池塔間距！' });
+      if (clk.overLimit) alerts.push({ level: 'err', text: clk.code + ' 跨塔 RS485 通訊線需 ' + (clk.pathMm / 1000).toFixed(2) + 'm (含兩端電池預留40cm) > YTB0002-3 (3.80m) 上限，請縮小塔距！' });
     });
 
     if (alerts.length === 0 && nInv > 0 && nBat > 0) {
       alerts.push({
         level: 'ok',
-        text: '空間、動力線均流閉環(含箱內19cm)及通訊線(INV_RS485 + RS485串聯)皆符合規範，可直接匯出安裝 PDF。'
+        text: '空間、側固定片與線長規範（逆變器端+30cm、電池端+20cm）皆符合標準，可直接匯出安裝 PDF。'
       });
     }
 
@@ -4106,6 +4219,7 @@
       batCommLinks: batCommLinks,
       loopReturnLink: loopReturnLink,
       shortJumperCount: shortJumperCount,
+      sidePlatesCount: sidePlatesCount,
       crossCableCount: crossCableCount,
       crossTierBuckets: crossTierBuckets,
       invLoopTierBuckets: invLoopTierBuckets,
@@ -4446,23 +4560,31 @@
       }
     }
 
-    for (var gy = 200; gy <= state.wallHeightMm; gy += 200) {
+    var maxRulerYMm = Math.max(state.wallHeightMm, Math.ceil(viewSpanH / 200) * 200);
+    for (var gy = 200; gy <= maxRulerYMm; gy += 200) {
       var sy = mmToSvgY(gy);
-      if (sy < 16 || sy > stageMetrics.floorY - 12) continue;
+      if (sy < 14 || sy > stageMetrics.floorY - 10) continue;
       var isMeterY = (gy % 1000 === 0);
-      svgEl.appendChild(svgCreate('line', {
-        x1: plotLeftX, y1: sy, x2: plotRightX, y2: sy,
-        stroke: isMeterY ? '#CBD5E1' : '#EEF2F6',
-        'stroke-width': isMeterY ? '1' : '0.8'
-      }));
-      if (gy % 400 === 0) {
-        var lblY = svgCreate('text', {
-          x: axisGutterX - 6, y: sy + 3.5,
-          'text-anchor': 'end', 'font-size': '9.8', fill: '#64748B'
-        });
-        lblY.textContent = (gy / 10) + 'cm';
-        svgEl.appendChild(lblY);
+      if (gy <= state.wallHeightMm) {
+        svgEl.appendChild(svgCreate('line', {
+          x1: plotLeftX, y1: sy, x2: plotRightX, y2: sy,
+          stroke: isMeterY ? '#CBD5E1' : '#EEF2F6',
+          'stroke-width': isMeterY ? '1' : '0.8'
+        }));
       }
+      svgEl.appendChild(svgCreate('line', {
+        x1: axisGutterX - 3.5, y1: sy, x2: axisGutterX, y2: sy,
+        stroke: isMeterY ? '#64748B' : '#CBD5E1', 'stroke-width': '1'
+      }));
+      var lblY = svgCreate('text', {
+        x: axisGutterX - 6, y: sy + 3.3,
+        'text-anchor': 'end',
+        'font-size': '9.2',
+        'font-weight': isMeterY ? '700' : '500',
+        fill: isMeterY ? '#475569' : '#64748B'
+      });
+      lblY.textContent = (gy / 10) + 'cm';
+      svgEl.appendChild(lblY);
     }
 
     // Dedicated Sub-floor Conduit Channels Band (dynamically accommodates separated non-overlapping Y tracks!)
@@ -4582,11 +4704,7 @@
           fill: '#94A3B8', stroke: '#475569', 'stroke-width': '1', rx: '1.5'
         }));
 
-        // Left fixing plate
-        g.appendChild(svgCreate('rect', {
-          x: x - 2, y: y + h - 6, width: 4.5, height: 9,
-          fill: '#64748B', rx: '1'
-        }));
+        // (Side fixing plates are rendered accurately across tower seams right after tower units)
 
         // Left front face (shifted cleanly to 0.27 * bodyW so right 46% is dedicated to the 9-port terminal bay!)
         var faceCenterX = x + bodyW * 0.27;
@@ -4712,6 +4830,83 @@
 
         svgEl.appendChild(g);
       });
+
+      // Render Official 4-Bolt Left-Side Fixing Plates (側固定片) across:
+      //   1) Base <-> Tier-1 Battery seam (when grounded on floor base)
+      //   2) Stacked Battery <-> Battery seams (Tier 1<->2, Tier 2<->3)
+      if (tower.units.length > 0) {
+        var seamListMm = [];
+        if (!tower.wallHung) {
+          seamListMm.push({ yMm: bSpec.baseHeightMm, kind: '電池↔底座' });
+        }
+        for (var sk = 1; sk < tower.units.length; sk++) {
+          seamListMm.push({ yMm: tower.units[sk].bottomMm, kind: '第' + sk + '↔' + (sk + 1) + '層' });
+        }
+
+        var leftEdgeX = mmToSvgX(tower.xMm);
+        var plateW = Math.max(7.6, Math.min(11.5, 44 * scale));
+        var plateH = Math.max(15.5, Math.min(23, 94 * scale));
+
+        seamListMm.forEach(function(sm, smIdx) {
+          var seamSvgY = mmToSvgY(sm.yMm);
+          var px = leftEdgeX - plateW * 0.44;
+          var py = seamSvgY - plateH / 2;
+
+          var pg = svgCreate('g', { style: 'cursor:ew-resize;' });
+          pg.setAttribute('data-drag-type', 'tower');
+          pg.setAttribute('data-tower-id', tower.towerId);
+          var tip = svgCreate('title');
+          tip.textContent = '側固定片（第' + (tIdx + 1) + '塔左側 · ' + sm.kind + '鎖固）';
+          pg.appendChild(tip);
+
+          // Metallic plate body with crisp dark border
+          pg.appendChild(svgCreate('rect', {
+            x: px, y: py, width: plateW, height: plateH, rx: '1.8',
+            fill: '#CBD5E1', stroke: '#334155', 'stroke-width': '1.25'
+          }));
+          // Subtle seam groove line across middle of plate
+          pg.appendChild(svgCreate('line', {
+            x1: px + 1, y1: seamSvgY, x2: px + plateW - 1, y2: seamSvgY,
+            stroke: '#64748B', 'stroke-width': '0.85', 'stroke-dasharray': '1.5,1.2'
+          }));
+          // 4 corner M4 locking bolts (2 upper, 2 lower)
+          var bxL = px + 2.2, bxR = px + plateW - 2.2;
+          var byU = py + 3.0, byD = py + plateH - 3.0;
+          [[bxL, byU], [bxR, byU], [bxL, byD], [bxR, byD]].forEach(function(bp) {
+            pg.appendChild(svgCreate('circle', {
+              cx: bp[0], cy: bp[1], r: '1.15', fill: '#1E293B'
+            }));
+          });
+
+          // Clean micro-callout label on Tower 1's uppermost side fixing plate when clear space exists on the left
+          var isTopSeamOfFirstTower = (tIdx === 0) && (smIdx === seamListMm.length - 1);
+          if (isTopSeamOfFirstTower && (px - 54 > axisGutterX + 4)) {
+            var tagW = 44, tagH = 13.5;
+            var tagCx = px - 9 - tagW / 2;
+            var tagCy = seamSvgY;
+            pg.appendChild(svgCreate('line', {
+              x1: px - 0.5, y1: seamSvgY, x2: px - 8.5, y2: tagCy,
+              stroke: '#475569', 'stroke-width': '1.05', 'stroke-dasharray': '2,1.5'
+            }));
+            pg.appendChild(svgCreate('rect', {
+              x: tagCx - tagW / 2, y: tagCy - tagH / 2, width: tagW, height: tagH, rx: '3.5',
+              fill: '#F1F5F9', stroke: '#64748B', 'stroke-width': '1.05'
+            }));
+            var pLbl = svgCreate('text', {
+              x: tagCx, y: tagCy + 3.1,
+              'text-anchor': 'middle', 'font-size': '8.4', 'font-weight': '800', fill: '#334155'
+            });
+            pLbl.textContent = '側固定片';
+            pg.appendChild(pLbl);
+            placedPills.push({
+              x1: tagCx - tagW / 2 - 3, y1: tagCy - tagH / 2 - 3,
+              x2: tagCx + tagW / 2 + 3, y2: tagCy + tagH / 2 + 3
+            });
+          }
+
+          svgEl.appendChild(pg);
+        });
+      }
     });
 
     // 4. Draw FT-IFS10T Inverters (Fixed Built-in 19cm Internal Terminal Depth & Clean Separated BAT- / BAT+ Busbars)
@@ -5695,14 +5890,14 @@
     pList.innerHTML = '';
     cList.innerHTML = '';
 
-    // 1. Power Cables (P1 .. Pn)
+    // 1. Power Cables (P1 .. Pn) — Clean Unified Endpoint Format
     if (analysis.busbarInvLinks && analysis.busbarInvLinks.length > 0) {
       analysis.busbarInvLinks.forEach(function(bl) {
         var bDiv = document.createElement('div');
         bDiv.className = 'callout-row-item erp';
         bDiv.innerHTML =
           '<span class="tag-badge pwr">' + bl.code + '</span>' +
-          '<span>匯流排箱 (+/− 第' + bl.holeNum + '孔) ➔ INV-' + bl.invIndex + ' (BAT+/BAT−)：<strong>' + (bl.pathMm / 1000).toFixed(2) + 'm</strong> (外' + (bl.extPathMm / 1000).toFixed(2) + 'm+逆變器箱內19cm)</span>';
+          '<span>匯流排#' + bl.holeNum + ' ➔ INV-' + bl.invIndex + '：<strong>' + (bl.pathMm / 1000).toFixed(2) + 'm</strong> (外' + (bl.extPathMm / 1000).toFixed(2) + 'm + 匯流排8cm + 箱底19cm + 逆變器端30cm)</span>';
         pList.appendChild(bDiv);
       });
     }
@@ -5710,26 +5905,31 @@
     analysis.invPowerLinks.forEach(function(lk) {
       var div = document.createElement('div');
       div.className = 'callout-row-item' + (lk.overLimit ? ' err' : (lk.usesYtb ? ' erp' : ''));
-      var srcTxt = lk.fromBusbar ? ('啟程 匯流排箱 (+/− 第' + lk.holeNum + '孔)') : ('去程 INV-' + lk.invIndex);
+      var srcTxt = lk.fromBusbar ? ('啟程 匯流排#' + lk.holeNum) : ('去程 INV-' + lk.invIndex);
       var baseLenTxt = lk.fromBusbar
-        ? ('外' + (lk.extPathMm / 1000).toFixed(2) + 'm+匯流排內8cm')
-        : ('外' + (lk.extPathMm / 1000).toFixed(2) + 'm+箱內19cm');
+        ? ('外' + (lk.extPathMm / 1000).toFixed(2) + 'm + 匯流排8cm + 電池20cm')
+        : ('外' + (lk.extPathMm / 1000).toFixed(2) + 'm + 箱底19cm + 預留50cm');
+      var stepTagF = lk.steppedUp ? ('距' + lk.steppedFromLenStr + '<10cm升階 · ') : '';
       var tailTxt = lk.usesYtb
-        ? (' · <strong>ERP ' + lk.erpPartNo + ' (' + lk.erpLenStr + ')</strong> [一端剪除改壓M10]')
-        : (lk.overLimit ? ' · 超出 YTB0002-3 (3.8M) 上限!' : ' · 標配1M');
+        ? (' · <strong>' + lk.erpPartNo + ' (' + lk.erpLenStr + ')</strong> [' + stepTagF + '改壓M10]')
+        : (lk.overLimit ? (' · ' + (lk.steppedUp ? '距3.8M<10cm需客製加長!' : '超出3.8M上限!')) : ' · 標配 1M');
       div.innerHTML =
         '<span class="tag-badge ' + (lk.overLimit ? 'err' : 'pwr') + '">' + lk.code + '</span>' +
-        '<span>' + srcTxt + ' ➔ 電池 ID ' + lk.pwrBatSeq + ' (' + lk.pwrZoneName + ')：<strong>' + (lk.pathMm / 1000).toFixed(2) + 'm</strong> (' + baseLenTxt + tailTxt + ')</span>';
+        '<span>' + srcTxt + ' ➔ ID ' + lk.pwrBatSeq + ' (' + lk.pwrZoneName + ')：<strong>' + (lk.pathMm / 1000).toFixed(2) + 'm</strong> (' + baseLenTxt + ')' + tailTxt + '</span>';
       pList.appendChild(div);
     });
 
     analysis.batPowerLinks.forEach(function(plk) {
       var div = document.createElement('div');
       div.className = 'callout-row-item' + (plk.overLimit ? ' err' : (plk.isErp ? ' erp' : ''));
-      var specTxt = plk.isErp ? ('ERP ' + (plk.erpPartNo || 'YTB0002-1') + ' (' + (plk.erpLenStr || '1.8M') + ' 動力線)') : '標配 0.19M 短動力線';
+      var pStepTag = plk.steppedUp ? (' [距' + plk.steppedFromLenStr + '<10cm升階]') : '';
+      var specTxt = plk.isErp ? ((plk.erpPartNo || 'YTB0002-1') + ' (' + (plk.erpLenStr || '1.8M') + ')' + pStepTag) : '標配 0.19M 短線';
+      var pSlackTxt = plk.sameTowerUp
+        ? '上下堆疊免預留'
+        : ('外' + ((plk.rawPathMm || (plk.pathMm - 400)) / 1000).toFixed(2) + 'm + 預留40cm');
       div.innerHTML =
         '<span class="tag-badge ' + (plk.overLimit ? 'err' : 'pwr') + '">' + plk.code + '</span>' +
-        '<span>電池 ID ' + plk.fromSeq + ' (' + plk.fromZone + ') ↔ ID ' + plk.toSeq + ' (' + plk.toZone + ')：<strong>' + specTxt + '</strong> (' + (plk.pathMm / 1000).toFixed(2) + 'm)</span>';
+        '<span>' + (plk.sameTowerUp ? '同塔 ' : '跨塔 ') + 'ID ' + plk.fromSeq + ' ↔ ID ' + plk.toSeq + '：<strong>' + (plk.pathMm / 1000).toFixed(2) + 'm</strong> (' + pSlackTxt + ') · <strong>' + specTxt + '</strong></span>';
       pList.appendChild(div);
     });
 
@@ -5737,16 +5937,17 @@
       var rl = analysis.loopReturnLink;
       var rDiv = document.createElement('div');
       rDiv.className = 'callout-row-item ' + (rl.overLimit ? 'err' : (rl.usesYtb ? 'erp' : 'loop'));
-      var dstTxt = rl.toBusbar ? ('匯流排箱 (+/− 第' + rl.holeNum + '孔)') : ('INV-' + rl.invIndex);
+      var dstTxt = rl.toBusbar ? ('匯流排#' + rl.holeNum) : ('INV-' + rl.invIndex);
       var rBaseTxt = rl.toBusbar
-        ? ('外' + (rl.extPathMm / 1000).toFixed(2) + 'm+匯流排內8cm')
-        : ('外' + (rl.extPathMm / 1000).toFixed(2) + 'm+箱內19cm');
+        ? ('外' + (rl.extPathMm / 1000).toFixed(2) + 'm + 匯流排8cm + 電池20cm')
+        : ('外' + (rl.extPathMm / 1000).toFixed(2) + 'm + 箱底19cm + 預留50cm');
+      var stepTagR = rl.steppedUp ? ('距' + rl.steppedFromLenStr + '<10cm升階 · ') : '';
       var rTailTxt = rl.usesYtb
-        ? (' · <strong>ERP ' + rl.erpPartNo + ' (' + rl.erpLenStr + ')</strong> [一端剪除改壓M10]')
-        : (rl.overLimit ? ' · 超出 YTB0002-3 (3.8M) 上限!' : ' · 標配1M');
+        ? (' · <strong>' + rl.erpPartNo + ' (' + rl.erpLenStr + ')</strong> [' + stepTagR + '改壓M10]')
+        : (rl.overLimit ? (' · ' + (rl.steppedUp ? '距3.8M<10cm需客製加長!' : '超出3.8M上限!')) : ' · 標配 1M');
       rDiv.innerHTML =
         '<span class="tag-badge ' + (rl.overLimit ? 'err' : 'pwr-loop') + '">' + rl.code + '</span>' +
-        '<span>🔄 閉環回程 電池 ID ' + rl.returnBatSeq + ' (' + rl.zoneName + ') ➔ ' + dstTxt + '：<strong>' + (rl.pathMm / 1000).toFixed(2) + 'm</strong> (' + rBaseTxt + rTailTxt + ')</span>';
+        '<span>閉環回程 ID ' + rl.returnBatSeq + ' (' + rl.zoneName + ') ➔ ' + dstTxt + '：<strong>' + (rl.pathMm / 1000).toFixed(2) + 'm</strong> (' + rBaseTxt + ')' + rTailTxt + '</span>';
       pList.appendChild(rDiv);
     }
 
@@ -5759,19 +5960,24 @@
       var ic = analysis.invCommLink;
       var cDiv1 = document.createElement('div');
       cDiv1.className = 'callout-row-item ' + (ic.overLimit ? 'err' : 'comm');
+      var c1RawStr = ((ic.rawPathMm || (ic.pathMm - 500)) / 1000).toFixed(2);
       cDiv1.innerHTML =
         '<span class="tag-badge ' + (ic.overLimit ? 'err' : 'com-bms') + '">' + ic.code + '</span>' +
-        '<span>主機通訊 INV-1 (BMS埠) ➔ 電池 ID 1 (下方 <strong>INV_RS485</strong>)：<strong>標配通訊線</strong> (' + (ic.pathMm / 1000).toFixed(2) + 'm)</span>';
+        '<span>主機 INV-1 (BMS) ➔ ID 1 (<strong>INV_RS485</strong>)：<strong>' + (ic.pathMm / 1000).toFixed(2) + 'm</strong> (外' + c1RawStr + 'm + 預留50cm) · <strong>標配通訊線</strong></span>';
       cList.appendChild(cDiv1);
     }
 
     analysis.batCommLinks.forEach(function(clk) {
       var cDiv = document.createElement('div');
       cDiv.className = 'callout-row-item ' + (clk.overLimit ? 'err' : (clk.isErp ? 'erp' : 'comm'));
-      var cSpec = clk.isErp ? ('ERP ' + (clk.erpPartNo || 'YTB0002-1') + ' (' + (clk.erpLenStr || '1.8M') + ' RJ45通訊線)') : '標配 0.19M 短通訊線';
+      var cSpec = clk.isErp ? ((clk.erpPartNo || 'YTB0002-1') + ' (' + (clk.erpLenStr || '1.8M') + ')') : '標配 0.19M 短線';
+      var isStackedC = (!clk.slackMm || clk.slackMm === 0);
+      var cSlackTxt = isStackedC
+        ? '上下堆疊免預留'
+        : ('外' + ((clk.rawPathMm || (clk.pathMm - 400)) / 1000).toFixed(2) + 'm + 預留40cm');
       cDiv.innerHTML =
         '<span class="tag-badge ' + (clk.overLimit ? 'err' : 'com') + '">' + clk.code + '</span>' +
-        '<span>串聯 電池 ID ' + clk.fromSeq + ' (上方 RS485-2) ➔ ID ' + clk.toSeq + ' (下方 RS485-1)：<strong>' + cSpec + '</strong> (' + (clk.pathMm / 1000).toFixed(2) + 'm)</span>';
+        '<span>' + (isStackedC ? '同塔 ' : '跨塔 ') + 'ID ' + clk.fromSeq + ' ➔ ID ' + clk.toSeq + ' (485-2➔1)：<strong>' + (clk.pathMm / 1000).toFixed(2) + 'm</strong> (' + cSlackTxt + ') · <strong>' + cSpec + '</strong></span>';
       cList.appendChild(cDiv);
     });
 
@@ -6053,6 +6259,10 @@
       document.getElementById('cardIdModeText').textContent = '主機接 ID1 [INV_RS485] · RS485-2➔1 串聯';
     }
 
+    var spChipTxt = document.getElementById('legendSidePlateText');
+    if (spChipTxt) {
+      spChipTxt.textContent = '側固定片' + (a.sidePlatesCount > 0 ? (' ×' + a.sidePlatesCount) : '');
+    }
     renderElevationSvg(a);
     renderSplitCalloutBoard(a);
     renderFootprintSvg(a);
@@ -7340,8 +7550,8 @@
     var lines = [
       '【FT飛碟 / 飛峰國際 儲能專案 ERP 線材與設備領料單】',
       '專案名稱：' + state.projectName + '｜客戶：' + state.clientName,
-      '逆變器配置：FT-IFS10T × ' + a.nInv + ' 台 (' + (a.nInv * 10).toFixed(1) + ' kW，內置箱底端子深度 19 cm)',
-      '電池組配置：FT飛碟 FT-ESS-B05 電池 × ' + a.nBat + ' 顆 (' + (a.nBat * 5).toFixed(1) + ' kWh，共 ' + a.towers.length + ' 座電池塔)'
+      '逆變器配置：FT-IFS10T × ' + a.nInv + ' 台 (' + (a.nInv * 10).toFixed(1) + ' kW，箱底深度 19cm · 逆變器端預留 +30cm)',
+      '電池組配置：FT飛碟 FT-ESS-B05 電池 × ' + a.nBat + ' 顆 (' + (a.nBat * 5).toFixed(1) + ' kWh，共 ' + a.towers.length + ' 塔 / 側固定片 ' + (a.sidePlatesCount || 0) + ' 片 · 電池端預留 +20cm，上下堆疊除外)'
     ];
     if (a.busbarInfo && a.busbarInfo.active) {
       lines.push('並聯匯流排箱：DC 直流匯流排箱 (+排 ' + a.busbarInfo.holesPerBar + ' 孔 / −排 ' + a.busbarInfo.holesPerBar + ' 孔，所有電池組視為同一系統)');
@@ -7632,7 +7842,11 @@
       equipmentCatalog: {
         inverterModel: INVERTER_SPEC.code,
         inverterTerminalDepthCm: 19,
-        batteryModel: BATTERY_SPEC.displayName
+        inverterEndSlackCm: 30,
+        batteryModel: BATTERY_SPEC.displayName,
+        batteryEndSlackCm: 20,
+        powerCableMinMarginCm: 10,
+        excludeVerticalStackedSlack: true
       },
       projectMeta: {
         projectName: state.projectName || '',
@@ -8206,19 +8420,18 @@
     }
     for (var gy = 200; gy <= vSpanH; gy += 200) {
       var sy = pY(gy);
-      if (sy < innerT) continue;
-      ctx.strokeStyle = (gy % 1000 === 0) ? '#CBD5E1' : '#F1F5F9';
+      if (sy < innerT || sy > flY - 12) continue;
+      var isPdfMeterY = (gy % 1000 === 0);
+      ctx.strokeStyle = isPdfMeterY ? '#CBD5E1' : '#F1F5F9';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(diagX + 75, sy);
       ctx.lineTo(diagX + diagW - 35, sy);
       ctx.stroke();
-      if (gy % 400 === 0) {
-        ctx.fillStyle = '#64748B';
-        ctx.font = '13.5px ' + FONT_SANS;
-        ctx.textAlign = 'right';
-        ctx.fillText((gy / 10) + 'cm', diagX + 68, sy + 5);
-      }
+      ctx.fillStyle = isPdfMeterY ? '#475569' : '#64748B';
+      ctx.font = (isPdfMeterY ? 'bold ' : '') + '12.5px ' + FONT_SANS;
+      ctx.textAlign = 'right';
+      ctx.fillText((gy / 10) + 'cm', diagX + 68, sy + 4.5);
     }
     ctx.textAlign = 'left';
 
@@ -8342,6 +8555,60 @@
         }
         ctx.textAlign = 'left';
       });
+
+      // Draw Left-Side Fixing Plates (側固定片) on PDF Page 1 across Base↔Tier1 and Stacked Battery seams
+      if (t.units.length > 0) {
+        var pdfSeams = [];
+        if (!t.wallHung) pdfSeams.push(a.bSpec.baseHeightMm);
+        for (var psk = 1; psk < t.units.length; psk++) pdfSeams.push(t.units[psk].bottomMm);
+
+        var pLeftX = pX(t.xMm);
+        var pPlateW = Math.max(11, Math.min(17, 46 * sc));
+        var pPlateH = Math.max(22, Math.min(34, 96 * sc));
+
+        pdfSeams.forEach(function(sMm, sIdx) {
+          var sY = pY(sMm);
+          var px0 = pLeftX - pPlateW * 0.44;
+          var py0 = sY - pPlateH / 2;
+
+          ctx.fillStyle = '#CBD5E1';
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1.8;
+          roundRectPath(ctx, px0, py0, pPlateW, pPlateH, 2.5);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#1E293B';
+          var bXL = px0 + 3.2, bXR = px0 + pPlateW - 3.2;
+          var bYU = py0 + 4.2, bYD = py0 + pPlateH - 4.2;
+          [[bXL, bYU], [bXR, bYU], [bXL, bYD], [bXR, bYD]].forEach(function(pt) {
+            ctx.beginPath();
+            ctx.arc(pt[0], pt[1], 1.7, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          if (tIdx === 0 && sIdx === pdfSeams.length - 1 && (px0 - 76 > diagX + 78)) {
+            var tw = 64, th = 20;
+            var tcx = px0 - 12 - tw / 2;
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(px0 - 1, sY);
+            ctx.lineTo(px0 - 11, sY);
+            ctx.stroke();
+            ctx.fillStyle = '#F1F5F9';
+            ctx.strokeStyle = '#64748B';
+            roundRectPath(ctx, tcx - tw / 2, sY - th / 2, tw, th, 4);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 11.5px ' + FONT_SANS;
+            ctx.textAlign = 'center';
+            ctx.fillText('側固定片', tcx, sY + 4.2);
+            ctx.textAlign = 'left';
+          }
+        });
+      }
     });
 
     // Draw FT-IFS10T Inverters (fixed 19cm internal terminal depth)
@@ -9048,7 +9315,7 @@
       ctx.fillStyle = '#FFF7ED'; ctx.strokeStyle = '#FED7AA'; ctx.lineWidth = 1.5;
       roundRectPath(ctx, diagX + 16, splitTopY, halfW, 102, 7); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#9A3412'; ctx.font = 'bold 15px ' + FONT_SANS;
-      ctx.fillText('⚡ 動力線編號對照 (P 系列 · 內置箱內19cm深度)', diagX + 28, splitTopY + 23);
+      ctx.fillText('⚡ 動力線編號對照 (P 系列 · 逆變器+30cm／電池+20cm · 差<10cm升階)', diagX + 28, splitTopY + 23);
       ctx.fillStyle = '#1E293B'; ctx.font = '13.5px ' + FONT_SANS;
       wrapCanvasText(ctx, pTexts.join('  ｜  '), diagX + 28, splitTopY + 48, halfW - 24, 21);
 
@@ -9056,21 +9323,21 @@
       ctx.fillStyle = '#F0F9FF'; ctx.strokeStyle = '#BAE6FD';
       roundRectPath(ctx, rightBoxX, splitTopY, halfW, 102, 7); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#075985'; ctx.font = 'bold 15px ' + FONT_SANS;
-      ctx.fillText('📡 通訊線編號對照 (C 系列 · INV_RS485 & RS485串聯)', rightBoxX + 12, splitTopY + 23);
+      ctx.fillText('📡 通訊線編號對照 (C 系列 · 逆變器端+30cm／電池端+20cm，堆疊除外)', rightBoxX + 12, splitTopY + 23);
       ctx.fillStyle = '#1E293B'; ctx.font = '13.5px ' + FONT_SANS;
       wrapCanvasText(ctx, cTexts.join('  ｜  '), rightBoxX + 12, splitTopY + 48, halfW - 24, 21);
     } else if (pdfShowPower) {
       ctx.fillStyle = '#FFF7ED'; ctx.strokeStyle = '#FED7AA'; ctx.lineWidth = 1.5;
       roundRectPath(ctx, diagX + 16, splitTopY, fullBoxW, 102, 7); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#9A3412'; ctx.font = 'bold 15.5px ' + FONT_SANS;
-      ctx.fillText('⚡ 動力線編號對照 (僅動力線模式 · P 系列 · 內置箱內19cm深度)', diagX + 28, splitTopY + 25);
+      ctx.fillText('⚡ 動力線編號對照 (僅動力線模式 · P 系列 · 逆變器+30cm／電池+20cm · 差距<10cm自動升階)', diagX + 28, splitTopY + 25);
       ctx.fillStyle = '#1E293B'; ctx.font = '14px ' + FONT_SANS;
       wrapCanvasText(ctx, pTexts.join('  ｜  '), diagX + 28, splitTopY + 52, fullBoxW - 28, 22);
     } else if (pdfShowComm) {
       ctx.fillStyle = '#F0F9FF'; ctx.strokeStyle = '#BAE6FD'; ctx.lineWidth = 1.5;
       roundRectPath(ctx, diagX + 16, splitTopY, fullBoxW, 102, 7); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#075985'; ctx.font = 'bold 15.5px ' + FONT_SANS;
-      ctx.fillText('📡 通訊線編號對照 (僅通訊線模式 · C 系列 · INV_RS485 主機通訊與 RS485-2➔RS485-1 串聯)', diagX + 28, splitTopY + 25);
+      ctx.fillText('📡 通訊線編號對照 (僅通訊線模式 · C 系列 · 逆變器端+30cm／電池端+20cm，上下堆疊除外)', diagX + 28, splitTopY + 25);
       ctx.fillStyle = '#1E293B'; ctx.font = '14px ' + FONT_SANS;
       wrapCanvasText(ctx, cTexts.join('  ｜  '), diagX + 28, splitTopY + 52, fullBoxW - 28, 22);
     } else {
@@ -9238,7 +9505,7 @@
     ctx.fillText('定位 (左/底高)', 355, curY + 30);
     ctx.fillText('通訊線端子 (INV_RS485 / RS485-2➔1)', 555, curY + 30);
     ctx.fillText('動力線端子 (上/下 P+,P− 閉環角色)', 1055, curY + 30);
-    ctx.fillText('動力線長(含19cm)', 1385, curY + 30);
+    ctx.fillText('動力線長(含預留)', 1385, curY + 30);
     curY += 46;
 
     var towerIdxMap = {};
@@ -9329,8 +9596,8 @@
         desc: '安裝於 RC 實心承重牆並調整底座水平。電池右側面板分為兩類端子：【動力線端子】(上方) P+、P− 與 (下方) P+、P−；【通訊線端子】(上方) RS485-2、INV_CAN 與 (下方，由上至下依序為) RS232、INV_RS485、RS485-1。'
       },
       {
-        title: '2. FT-IFS10T 散熱間距、保護接地 (<4Ω) 與內置箱內 19cm 端子深度預留',
-        desc: 'FT-IFS10T 上下與外圍側面預留 50cm、正前方保留 100cm 操作走道；接線前確認所有斷路器皆為 OFF，優先完成保護接地。FT-IFS10T 內部電池接線柱距箱體底部邊緣有固定 19 cm 深度，所有接往逆變器之動力線長度皆已計入此 19 cm。'
+        title: '2. 散熱間距、接地 (<4Ω)、左側固定片與統一端點預留規範 (逆變器端+30cm / 電池端+20cm)',
+        desc: 'FT-IFS10T 外圍預留 50cm、前方保留 100cm 操作走道；電池左側接縫（電池↔底座、上下堆疊電池間）請確實鎖上側固定片。線路統一依端點計入預留：逆變器端 +30cm（動力線另含箱底 19cm）、電池端每端 +20cm（上下堆疊 0.19M 短線除外）；動力線需求若與庫存級距差距 <10cm 自動升一級距。'
       },
       {
         title: sopStep3Title,
